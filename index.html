@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepal Furniture — Modern furniture for Nepali homes</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/webp" href="assets/favicon.webp">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1B3A8C;        /* primary royal blue */
+    --blue-dark:#14296B;   /* hover */
+    --yellow:#F5B400;      /* golden accent */
+    --yellow-dark:#E0A300;
+    --cream:#F8F5EF;       /* hero / footer */
+    --card:#F7F4EE;        /* soft product card */
+    --ink:#14161A;         /* headings */
+    --muted:#5C5F66;       /* body text */
+    --line:#E7E2D8;        /* hairlines */
+    --white:#FFFFFF;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--blue);color:var(--white);font-size:12.5px;font-weight:500}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
+  .topbar .pin{display:inline-flex;align-items:center;gap:6px;opacity:.95}
+  .topbar svg{width:13px;height:13px}
+  @media(max-width:640px){.topbar .right{display:none}}
+
+  /* ---------- header ---------- */
+  header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  header .wrap{display:flex;align-items:center;gap:28px;height:74px}
+  .logo{font-weight:800;font-size:20px;line-height:1.05;color:var(--blue);letter-spacing:-.01em;display:inline-flex;align-items:center}
+  .logo .dot{color:var(--yellow)}
+  .logo img{height:52px;width:auto;display:block}
+  nav.main{display:flex;gap:26px;font-weight:600;font-size:14.5px}
+  nav.main a{display:inline-flex;align-items:center;gap:4px;color:#2A2D33;transition:color .15s}
+  nav.main a:hover{color:var(--blue)}
+  nav.main a.sale{color:var(--yellow);font-weight:700}
+  nav.main a.sale:hover{color:var(--yellow-dark)}
+  .caret{width:9px;height:9px;opacity:.6}
+  .search{flex:1;max-width:330px;margin-left:auto;position:relative}
+  .search input{width:100%;height:42px;border:1px solid var(--line);border-radius:8px;
+    padding:0 42px 0 16px;font:inherit;font-size:14px;background:#FBFAF7;color:var(--ink)}
+  .search input::placeholder{color:#9A9690}
+  .search input:focus{outline:none;border-color:var(--blue);background:#fff}
+  .search .ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#8A867F}
+  .icons{display:flex;gap:18px;align-items:center}
+  .icons button{background:none;border:none;cursor:pointer;color:#2A2D33;position:relative;padding:6px}
+  .icons svg{width:22px;height:22px}
+  .icons button:hover{color:var(--blue)}
+  .badge{position:absolute;top:-6px;right:-7px;background:var(--yellow);color:var(--ink);
+    font-size:10px;font-weight:800;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+  .burger{display:none;background:none;border:none;cursor:pointer;color:var(--ink);padding:6px}
+  .burger svg{width:26px;height:26px}
+  @media(max-width:900px){nav.main,.search{display:none}.burger{display:block;margin-left:auto}}
+
+  /* ---------- mobile menu ---------- */
+  .mobnav{display:none;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:6px 24px 18px}
+  .mobnav.open{display:flex}
+  .mobnav a{padding:13px 2px;font-weight:600;font-size:16px;border-bottom:1px solid var(--line);color:#2A2D33}
+  .mobnav a:last-of-type{border-bottom:none}
+  .mobnav a.sale{color:var(--yellow);font-weight:700}
+  .mobnav .msearch{margin-top:14px;position:relative}
+  .mobnav .msearch input{width:100%;height:46px;border:1px solid var(--line);border-radius:8px;
+    padding:0 44px 0 16px;font:inherit;font-size:15px;background:#FBFAF7;color:var(--ink)}
+  .mobnav .msearch input:focus{outline:none;border-color:var(--blue);background:#fff}
+  .mobnav .msearch svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#8A867F}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;
+    border-radius:8px;font-weight:700;font-size:14.5px;cursor:pointer;border:none;transition:background .15s,transform .1s}
+  .btn:active{transform:translateY(1px)}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-blue:hover{background:var(--blue-dark)}
+  .btn-yellow{background:var(--yellow);color:var(--ink)}
+  .btn-yellow:hover{background:var(--yellow-dark)}
+  .btn-sm{height:42px;padding:0 22px;font-size:14px}
+
+  /* ---------- pill button (editorial, over imagery) ---------- */
+  .pill{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 28px;
+    background:#fff;color:var(--ink);border-radius:999px;font-weight:700;font-size:12.5px;
+    letter-spacing:.13em;text-transform:uppercase;cursor:pointer;border:none;
+    transition:transform .15s,box-shadow .2s,background .15s}
+  .pill:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+  .pill.dark{background:var(--blue);color:#fff}
+  .pill.dark:hover{background:var(--blue-dark)}
+  .pill.primary{background:var(--yellow);color:var(--ink)}
+  .pill.primary:hover{background:var(--yellow-dark)}
+  .pill.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+  .pill.ghost:hover{border-color:#fff;background:rgba(255,255,255,.14);box-shadow:none}
+
+  /* ---------- full-bleed video hero ---------- */
+  .hero{position:relative;height:min(60vh,540px);min-height:400px;overflow:hidden;background:#2a2622}
+  .hero video,.hero .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .hero .scene{animation:kenburns 26s ease-in-out infinite alternate}
+  .hero .veil{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,20,20,.42) 0%,rgba(20,20,20,.12) 32%,rgba(20,20,20,.10) 60%,rgba(20,20,20,.30) 100%)}
+  .hero .shimmer{position:absolute;inset:-20% -20% auto -20%;height:140%;pointer-events:none;
+    background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(255,244,214,.30),transparent 60%);
+    animation:shimmer 9s ease-in-out infinite alternate;mix-blend-mode:screen}
+  .hero .content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff}
+  .hero .eyebrow{font-family:'Dancing Script',cursive;font-weight:600;
+    font-size:clamp(22px,2.8vw,34px);line-height:1;color:#fff;opacity:.96;margin-bottom:6px;
+    text-shadow:0 2px 14px rgba(0,0,0,.4)}
+  .hero h1{font-weight:800;font-size:clamp(34px,5.4vw,66px);line-height:1;letter-spacing:-.025em;
+    text-shadow:0 2px 20px rgba(0,0,0,.38)}
+  .hero h1 em{font-style:normal;font-weight:800}
+  .hero .label{font-size:clamp(11px,1.2vw,14px);font-weight:600;letter-spacing:.24em;
+    text-transform:uppercase;margin:22px 0 28px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+  .hero .label .sep{opacity:.6;margin:0 12px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+  @keyframes shimmer{from{opacity:.35;transform:translateX(-6%)}to{opacity:.7;transform:translateX(6%)}}
+  /* animated foliage inside the hero scene */
+  .leaf-l{transform-box:fill-box;transform-origin:top center;animation:sway 6s ease-in-out infinite alternate}
+  .leaf-r{transform-box:fill-box;transform-origin:bottom center;animation:sway2 7s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(2deg)}}
+  @keyframes sway2{from{transform:rotate(1.6deg)}to{transform:rotate(-1.8deg)}}
+  @media(max-width:640px){
+    .hero{height:62vh;min-height:380px}
+    .hero h1{font-size:clamp(28px,8vw,42px)}
+    .hero .label{letter-spacing:.16em}
+    .hero .label .sep{margin:0 7px}
+  }
+  @media(max-width:380px){.hero h1 br{display:none}}
+
+  /* ---------- promo duo (two lifestyle tiles) ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .tile{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/.78;background:var(--card)}
+  .tile .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .tile:hover .scene{transform:scale(1.04)}
+  .tile .tveil{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,20,20,.34) 0%,rgba(20,20,20,.05) 46%,transparent 70%)}
+  .tile .tcopy{position:absolute;top:34px;left:34px;right:34px;color:#fff}
+  .tile h3{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+  .tile p{font-size:14.5px;font-weight:600;margin:8px 0 20px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+  .tile .pill{height:46px;padding:0 26px;font-size:12px}
+  @media(max-width:760px){.duo{grid-template-columns:1fr}.tile{aspect-ratio:1/.62}}
+
+  /* ---------- design-plan banner ---------- */
+  .plan{position:relative;border-radius:16px;overflow:hidden;min-height:300px;display:flex;align-items:center;background:#3a352e}
+  .plan .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .plan .pveil{position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(20,18,15,.82) 0%,rgba(20,18,15,.55) 38%,rgba(20,18,15,.05) 66%,transparent 100%)}
+  .plan .pcopy{position:relative;z-index:2;padding:48px 56px;color:#fff;max-width:560px}
+  .plan h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em}
+  .plan p{font-size:16px;font-weight:500;opacity:.95;margin:12px 0 28px}
+  @media(max-width:640px){.plan .pveil{background:linear-gradient(180deg,rgba(20,18,15,.78),rgba(20,18,15,.5))}.plan .pcopy{padding:38px 28px}}
+
+  /* ---------- section heads ---------- */
+  section{padding:56px 0}
+  .shead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:30px}
+  .shead h2{font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.02em}
+  .shead a{color:var(--blue);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+  .shead a:hover{gap:9px}
+  .shead a svg{width:15px;height:15px}
+  @media(max-width:560px){.shead{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:22px}}
+  @media(max-width:560px){section{padding:40px 0}}
+
+  /* ---------- shop by room ---------- */
+  .rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .room figure{border-radius:12px;overflow:hidden;background:var(--card);aspect-ratio:1/1}
+  .room .label{display:flex;align-items:center;gap:9px;justify-content:center;margin-top:14px;
+    font-weight:700;font-size:15px}
+  .room .label svg{width:20px;height:20px;color:var(--blue)}
+  .room a{transition:transform .2s}
+  .room figure img.scene{width:100%;height:100%;object-fit:cover;display:block}
+  .room svg.scene,.room img.scene{transition:transform .4s}
+  .room a:hover svg.scene,.room a:hover img.scene{transform:scale(1.04)}
+  @media(max-width:820px){.rooms{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- best sellers ---------- */
+  .sellers{position:relative}
+  .pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .prod{background:var(--card);border-radius:12px;padding:14px;transition:box-shadow .2s,transform .2s}
+  .prod:hover{box-shadow:0 18px 40px -24px rgba(20,22,26,.4);transform:translateY(-3px)}
+  .prod figure{aspect-ratio:1/.82;border-radius:8px;overflow:hidden;margin-bottom:14px;background:#F4F1EA}
+  .prod figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .prod:hover figure img{transform:scale(1.04)}
+  .prod h3{font-size:14.5px;font-weight:600;margin-bottom:6px}
+  .prod .price{color:var(--blue);font-weight:800;font-size:15px}
+  @media(max-width:1024px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:680px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- featured collection ---------- */
+  .feat{background:var(--cream);border-radius:16px;overflow:hidden;
+    display:grid;grid-template-columns:.85fr 1.15fr;align-items:stretch}
+  .feat .copy{padding:48px}
+  .feat .eyebrow{color:var(--blue);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .feat h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.08;margin:14px 0 16px;letter-spacing:-.02em}
+  .feat p{color:var(--muted);max-width:300px;margin-bottom:26px}
+  .feat figure{min-height:340px;max-height:460px;height:100%}
+  .feat figure img{width:100%;height:100%;max-height:460px;object-fit:cover;display:block}
+  @media(max-width:820px){.feat{grid-template-columns:1fr}.feat .copy{padding:34px}.feat figure{min-height:240px}}
+
+  /* ---------- inspiration ---------- */
+  .insp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .insp figure{aspect-ratio:1/.78;border-radius:12px;overflow:hidden;background:var(--card)}
+  .insp figure svg,.insp figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .insp figure:hover svg,.insp figure:hover img{transform:scale(1.05)}
+  @media(max-width:820px){.insp{grid-template-columns:1fr}}
+
+  /* ---------- trust strip ---------- */
+  .trust{background:var(--cream)}
+  .trust .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .feature{display:flex;gap:14px}
+  .feature .ic{flex:none;width:42px;height:42px;color:var(--blue)}
+  .feature h4{font-size:15px;font-weight:700;margin-bottom:4px}
+  .feature p{font-size:13px;color:var(--muted);line-height:1.45}
+  @media(max-width:820px){.trust .grid{grid-template-columns:repeat(2,1fr);gap:26px}}
+  @media(max-width:480px){.trust .grid{grid-template-columns:1fr}}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--cream);padding-top:54px}
+  .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.6fr;gap:30px}
+  .fcol h5{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;color:#3A3D42}
+  .fcol ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .fcol a{font-size:14px;color:var(--muted)}
+  .fcol a:hover{color:var(--blue)}
+  .fbrand .logo{margin-bottom:12px}
+  .fbrand p{font-size:14px;color:var(--muted);max-width:220px}
+  .social{display:flex;gap:14px;margin-top:18px}
+  .social a{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:#fff;color:var(--blue);border:1px solid var(--line)}
+  .social a:hover{background:var(--blue);color:#fff}
+  .social svg{width:17px;height:17px}
+  .newsletter p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .nrow{display:flex;gap:8px}
+  .nrow input{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 14px;font:inherit;font-size:14px;background:#fff}
+  .nrow input:focus{outline:none;border-color:var(--blue)}
+  .nrow button{width:46px;height:44px;border:none;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}
+  .nrow button:hover{background:var(--blue-dark)}
+  .nrow svg{width:18px;height:18px}
+  .fbottom{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .fbottom .links{display:flex;gap:26px}
+  .fbottom a:hover{color:var(--blue)}
+  @media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.newsletter{grid-column:1/-1}}
+  @media(max-width:560px){.fgrid{grid-template-columns:1fr}.fbottom{flex-direction:column;gap:12px}}
+
+  /* ---------- subtle motion ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @keyframes heroIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .hero .eyebrow{animation:heroIn .7s ease both}
+  .hero h1{animation:heroIn .7s ease .08s both}
+  .hero .label{animation:heroIn .7s ease .18s both}
+  .hero .cta{animation:heroIn .7s ease .28s both}
+
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="pin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      Designed for Nepali homes. Delivered across Nepal.
+    </span>
+    <span class="pin right">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      Showrooms in Kathmandu &amp; Lalitpur
+    </span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="assets/logo.webp" alt="Ratna Furniture Centre"></a>
+    <nav class="main">
+      <a href="#">Living Room <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a href="#">Bedroom <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a href="#">Dining <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a href="#">Outdoor</a>
+      <a class="sale" href="#">Sale</a>
+    </nav>
+    <div class="search">
+      <input type="text" placeholder="Search furniture..." aria-label="Search furniture">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+    </div>
+    <div class="icons">
+      <button aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg></button>
+      <button aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
+      <button aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 001.5 1.2h8.8a1.5 1.5 0 001.5-1.1L22 7H6"/></svg><span class="badge">2</span></button>
+    </div>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<nav class="mobnav" id="mobnav" aria-label="Mobile">
+  <a href="#rooms">Living Room</a>
+  <a href="#">Bedroom</a>
+  <a href="#">Dining</a>
+  <a href="#">Outdoor</a>
+  <a class="sale" href="#">Sale</a>
+  <div class="msearch">
+    <input type="text" placeholder="Search furniture..." aria-label="Search furniture">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+  </div>
+</nav>
+
+<!-- HERO (full-bleed, video-style) -->
+<section class="hero">
+  <video class="scene" autoplay muted loop playsinline poster="assets/hero-poster.webp">
+    <source src="assets/hero.webm" type="video/webm">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <svg class="scene" style="display:none" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunlit patio with a wooden dining table and white chairs">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb89a"/><stop offset="1" stop-color="#b59c7c"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e0d2"/><stop offset="1" stop-color="#d8ccb8"/></linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <!-- brick pillars -->
+    <rect x="0" y="0" width="150" height="640" fill="#9a5d44"/><rect x="0" y="0" width="150" height="640" fill="#000" opacity=".06"/>
+    <rect x="1450" y="0" width="150" height="640" fill="#9a5d44"/><rect x="1450" y="0" width="150" height="640" fill="#000" opacity=".06"/>
+    <!-- window wall -->
+    <rect x="150" y="0" width="1300" height="640" fill="#7d8a86" opacity=".55"/>
+    <g stroke="#2c2c2c" stroke-width="6" opacity=".8">
+      <line x1="410" y1="0" x2="410" y2="640"/><line x1="670" y1="0" x2="670" y2="640"/>
+      <line x1="930" y1="0" x2="930" y2="640"/><line x1="1190" y1="0" x2="1190" y2="640"/>
+      <line x1="150" y1="220" x2="1450" y2="220"/><line x1="150" y1="440" x2="1450" y2="440"/>
+    </g>
+    <!-- floor -->
+    <rect x="0" y="600" width="1600" height="300" fill="url(#floor)"/>
+    <!-- foliage left (animated) -->
+    <g class="leaf-l">
+      <path d="M40 40 C120 120 150 260 130 420 C90 380 60 300 50 220 C30 160 30 90 40 40Z" fill="#5e7e54"/>
+      <path d="M90 90 C150 150 170 250 160 360 C120 320 100 240 90 170Z" fill="#6f9163"/>
+    </g>
+    <!-- foliage right (animated) -->
+    <g class="leaf-r">
+      <ellipse cx="1500" cy="560" rx="120" ry="150" fill="#5e7e54"/>
+      <ellipse cx="1540" cy="500" rx="90" ry="120" fill="#6f9163"/>
+      <rect x="1470" y="640" width="120" height="120" rx="10" fill="#cdbfa6"/>
+    </g>
+    <!-- bench left -->
+    <rect x="150" y="560" width="300" height="26" rx="4" fill="#c79a6a"/>
+    <rect x="170" y="586" width="18" height="80" fill="#a9744a"/><rect x="412" y="586" width="18" height="80" fill="#a9744a"/>
+    <!-- dining table -->
+    <rect x="560" y="500" width="520" height="34" rx="5" fill="#b07d52"/>
+    <rect x="560" y="490" width="520" height="18" rx="5" fill="#c79a6a"/>
+    <g stroke="#a06f47">
+      <line x1="600" y1="534" x2="600" y2="700" stroke-width="14" stroke-linecap="round"/><line x1="1040" y1="534" x2="1040" y2="700" stroke-width="14" stroke-linecap="round"/>
+    </g>
+    <!-- vase + flowers -->
+    <rect x="800" y="430" width="44" height="70" rx="6" fill="#efe7d6"/>
+    <g fill="#f3d9d1"><circle cx="812" cy="418" r="16"/><circle cx="836" cy="412" r="15"/><circle cx="824" cy="398" r="14"/></g>
+    <circle cx="822" cy="412" r="6" fill="#e9c08a"/>
+    <!-- white chairs -->
+    <g fill="#f4f2ee" stroke="#dcd8d0" stroke-width="2">
+      <g><rect x="520" y="540" width="90" height="14" rx="3"/><rect x="528" y="450" width="74" height="92" rx="6"/><rect x="524" y="554" width="10" height="120"/><rect x="596" y="554" width="10" height="120"/></g>
+      <g><rect x="700" y="560" width="96" height="14" rx="3"/><rect x="708" y="470" width="80" height="92" rx="6"/><rect x="704" y="574" width="10" height="120"/><rect x="782" y="574" width="10" height="120"/></g>
+      <g><rect x="840" y="560" width="96" height="14" rx="3"/><rect x="848" y="470" width="80" height="92" rx="6"/><rect x="844" y="574" width="10" height="120"/><rect x="922" y="574" width="10" height="120"/></g>
+      <g><rect x="1030" y="540" width="90" height="14" rx="3"/><rect x="1038" y="450" width="74" height="92" rx="6"/><rect x="1034" y="554" width="10" height="120"/><rect x="1106" y="554" width="10" height="120"/></g>
+    </g>
+    <!-- sunlight wash -->
+    <rect width="1600" height="900" fill="#ffe9b8" opacity=".10"/>
+  </svg>
+  <div class="shimmer"></div>
+  <div class="veil"></div>
+  <div class="content">
+    <p class="eyebrow">designed for living.</p>
+    <h1>Furniture made for<br><em>modern</em> Nepali homes.</h1>
+    <p class="label">THE SOLID WOOD EDIT <span class="sep">&middot;</span> NO. 01 <span class="sep">&middot;</span> NOW IN STORE</p>
+    <div class="cta">
+      <a class="pill primary" href="#sellers">Shop the Collection</a>
+      <a class="pill ghost" href="#rooms">Explore Rooms</a>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP BY ROOM -->
+<section id="rooms">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Shop by Room</h2>
+      <a href="#">View all rooms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="rooms">
+      <div class="room"><a href="#">
+        <figure><img class="scene" src="assets/room-living.webp" alt="Bhutanese-styled living room with carved wood sofas and red rug"></figure>
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><path d="M2 11h20v7H2z"/><path d="M5 18v2M19 18v2"/></svg>Living Room</div>
+      </a></div>
+      <div class="room"><a href="#">
+        <figure><img class="scene" src="assets/room-bedroom.webp" alt="Boho bedroom with wooden bed, gallery wall and floral bedding"></figure>
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6"/><path d="M3 14h18"/><path d="M6 10V8a2 2 0 012-2h8a2 2 0 012 2v2"/><path d="M3 18v2M21 18v2"/></svg>Bedroom</div>
+      </a></div>
+      <div class="room"><a href="#">
+        <figure><img class="scene" src="assets/room-dining.webp" alt="Wooden six-seater dining set with framed art and pendant light"></figure>
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M3 3h4v8H3z"/><path d="M16 3c2 0 3 2 3 5s-1 5-3 5"/><path d="M16 13v8"/></svg>Dining</div>
+      </a></div>
+      <div class="room"><a href="#">
+        <figure><img class="scene" src="assets/room-outdoor.webp" alt="Outdoor teak sofa set with cushions on a patio"></figure>
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M3 12a9 9 0 0118 0z"/></svg>Outdoor</div>
+      </a></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section id="sellers" class="sellers" style="padding-top:0">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Best Sellers</h2>
+      <a href="#">View all products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="pgrid">
+      <a class="prod" href="#">
+        <figure><img src="assets/prod-ruby-bed.webp" alt="Ruby carved bed with maroon tufted headboard and lion crest"></figure>
+        <h3>Ruby Storage Bed</h3><span class="price">Rs. 62,500</span>
+      </a>
+      <a class="prod" href="#">
+        <figure><img src="assets/prod-storage-bed.webp" alt="Double storage bed with drawers"></figure>
+        <h3>Drawer Storage Bed</h3><span class="price">Rs. 48,900</span>
+      </a>
+      <a class="prod" href="#">
+        <figure><img src="assets/prod-dining.webp" alt="Solid wood six-seater dining set"></figure>
+        <h3>Solid Wood Dining Set</h3><span class="price">Rs. 55,900</span>
+      </a>
+      <a class="prod" href="#">
+        <figure><img src="assets/prod-royal-bed.webp" alt="Royal cream carved bed with tufted headboard"></figure>
+        <h3>Royal Carved Bed</h3><span class="price">Rs. 58,500</span>
+      </a>
+      <a class="prod" href="#">
+        <figure><img src="assets/prod-mirror-wardrobe.webp" alt="Mirror-front wardrobe with patterned wood doors"></figure>
+        <h3>Mirror Display Cabinet</h3><span class="price">Rs. 38,900</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO DUO -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="duo">
+      <div class="tile">
+        <img class="scene" src="assets/tile-storage.webp" alt="Built-in oak shelving and drawers with stone counter">
+        <div class="tveil"></div>
+        <div class="tcopy">
+          <h3>Storage that plays nice.</h3>
+          <p>Stash, stack, and style — cabinets that earn their spot.</p>
+          <a class="pill" href="#">Shop Storage &amp; Cabinets</a>
+        </div>
+      </div>
+      <div class="tile">
+        <img class="scene" src="assets/room-bedroom-wardrobe.webp" alt="Calm modern bedroom with a fitted wardrobe and mirror">
+        <div class="tveil"></div>
+        <div class="tcopy">
+          <h3>Bedrooms that breathe.</h3>
+          <p>Wardrobes, beds, and storage that bring calm to your space.</p>
+          <a class="pill" href="#">Shop the Bedroom Edit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COLLECTION -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="feat">
+      <div class="copy">
+        <span class="eyebrow">Featured Collection</span>
+        <h2>Solid Wood<br>Collection</h2>
+        <p>Timeless designs crafted from premium solid wood.</p>
+        <a class="btn btn-blue btn-sm" href="#">View Collection</a>
+      </div>
+      <figure>
+        <img class="scene" src="assets/featured-solidwood.webp" alt="Carved solid wood dining set and glass display cabinets">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- INSPIRATION -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Real Homes, Real Inspiration</h2>
+      <a href="#">View more inspiration <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="insp">
+      <figure><img class="scene" src="assets/insp-living.webp" alt="Sunlit living room with rattan sofas and garden windows"></figure>
+      <figure><img class="scene" src="assets/insp-lounge.webp" alt="Cozy wood-clad lounge with kilim-patterned armchairs"></figure>
+      <figure><img class="scene" src="assets/insp-nook.webp" alt="Warm cabin nook with instruments, rugs and orange chairs"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN PLAN BANNER -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="plan">
+      <img class="scene" src="assets/plan-design.webp" alt="Furniture sketch on a tablet with fabric swatches and a sketchbook on a wood table">
+      <div class="pveil"></div>
+      <div class="pcopy">
+        <h2>Get a free design plan.</h2>
+        <p>Tell us about your space and our team will style it for you — no cost, no pressure.</p>
+        <a class="pill" href="#">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust">
+  <div class="wrap">
+    <div class="grid">
+      <div class="feature">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>
+        <div><h4>Made for Nepal</h4><p>Designed for Nepali homes and lifestyles.</p></div>
+      </div>
+      <div class="feature">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg>
+        <div><h4>Quality Materials</h4><p>Premium materials for durability and everyday comfort.</p></div>
+      </div>
+      <div class="feature">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+        <div><h4>Delivery Nationwide</h4><p>Safe and reliable delivery across Nepal.</p></div>
+      </div>
+      <div class="feature">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 6a3.5 3.5 0 00-4.6 4.6L4 16l4 4 5.4-5.4A3.5 3.5 0 0018 10l-2.5 2.5-2-2L16 8z"/></svg>
+        <div><h4>Easy Installation</h4><p>Professional installation made simple.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <div class="logo"><img src="assets/logo.webp" alt="Ratna Furniture Centre"></div>
+        <p>Modern furniture. Made for how you live.</p>
+        <div class="social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l.5-3.5H14V3.8c0-1 .3-1.7 1.8-1.7H18V-.9C17.6-1 16.5-1 15.2-1 12.5-1 10.7.6 10.7 3.6V5.5H8V9h2.7v9H14z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.5-.2 1 .5 1.9 1.6 1.9 1.9 0 3.2-2.4 3.2-5.3 0-2.2-1.5-3.8-4.1-3.8-3 0-4.8 2.2-4.8 4.7 0 .8.3 1.5.6 1.8.1.1.1.2.1.4l-.3 1.1c0 .2-.2.2-.4.1-1.2-.5-1.9-2.1-1.9-3.4 0-2.8 2-5.3 5.9-5.3 3.1 0 5.5 2.2 5.5 5.2 0 3.1-1.9 5.6-4.7 5.6-.9 0-1.8-.5-2.1-1l-.6 2.2c-.2.8-.7 1.7-1.1 2.3A10 10 0 1012 2z"/></svg></a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h5>Shop</h5>
+        <ul><li><a href="#">Living Room</a></li><li><a href="#">Bedroom</a></li><li><a href="#">Dining</a></li><li><a href="#">Outdoor</a></li><li><a href="#">Sale</a></li></ul>
+      </div>
+      <div class="fcol">
+        <h5>Support</h5>
+        <ul><li><a href="#">Delivery Information</a></li><li><a href="#">Returns &amp; Exchange</a></li><li><a href="#">Warranty</a></li><li><a href="#">FAQs</a></li></ul>
+      </div>
+      <div class="fcol">
+        <h5>Company</h5>
+        <ul><li><a href="#">About Us</a></li><li><a href="#">Our Showrooms</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact Us</a></li></ul>
+      </div>
+      <div class="fcol newsletter">
+        <h5>Stay inspired</h5>
+        <p>Get ideas, new arrivals and offers straight to your inbox.</p>
+        <div class="nrow">
+          <input type="email" placeholder="Enter your email" aria-label="Email address">
+          <button aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 Nepal Furniture. All rights reserved.</span>
+      <span class="links"><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // mobile menu toggle
+  var burger = document.querySelector('.burger'), mob = document.getElementById('mobnav');
+  if (burger && mob) {
+    burger.addEventListener('click', function(){
+      var open = mob.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mob.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        mob.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+})();
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel = '.shead, .room, .prod, .tile, .feat, .insp figure, .plan, .feature, .fcol';
+  var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+  els.forEach(function(el){ el.classList.add('reveal'); });
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var e = en.target, i = 0;
+      if (e.parentElement) i = Array.prototype.indexOf.call(e.parentElement.children, e);
+      e.style.transitionDelay = Math.min(i, 5) * 55 + 'ms';
+      e.classList.add('in');
+      io.unobserve(e);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+</body>
+</html>
